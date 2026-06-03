@@ -136,42 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-  /* ==========================================================================
-     4. RETAINER PRICING TIERS TOGGLE (MONTHLY VS YEARLY COMMIT)
-     ========================================================================== */
-  const pricingToggle = document.getElementById('pricing-toggle');
-  const labelMonthly = document.getElementById('label-monthly');
-  const labelYearlyCommit = document.getElementById('label-yearly-commit');
 
-  const priceGrowthVal = document.getElementById('price-growth-val');
-  const priceProVal = document.getElementById('price-pro-val');
-  const priceEliteVal = document.getElementById('price-elite-val');
-
-  // Plan Prices (Monthly Base Retainers)
-  const prices = {
-    monthly: { growth: 796, pro: 1396, elite: 2196 },
-    yearlyCommitDiscount: 0.85 // 15% discount
-  };
-
-  pricingToggle.addEventListener('change', () => {
-    const isYearlyCommit = pricingToggle.checked;
-    
-    if (isYearlyCommit) {
-      labelMonthly.classList.remove('active');
-      labelYearlyCommit.classList.add('active');
-
-      priceGrowthVal.textContent = Math.round(prices.monthly.growth * prices.yearlyCommitDiscount).toLocaleString();
-      priceProVal.textContent = Math.round(prices.monthly.pro * prices.yearlyCommitDiscount).toLocaleString();
-      priceEliteVal.textContent = Math.round(prices.monthly.elite * prices.yearlyCommitDiscount).toLocaleString();
-    } else {
-      labelMonthly.classList.add('active');
-      labelYearlyCommit.classList.remove('active');
-
-      priceGrowthVal.textContent = prices.monthly.growth.toLocaleString();
-      priceProVal.textContent = prices.monthly.pro.toLocaleString();
-      priceEliteVal.textContent = prices.monthly.elite.toLocaleString();
-    }
-  });
 
 
   /* ==========================================================================
